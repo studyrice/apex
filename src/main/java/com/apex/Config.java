@@ -16,7 +16,7 @@ public final class Config {
                 + "showTps=false colorTps=false showPing=false colorPing=false nameColor=3498DB valueColor=FFFFFF "
                 + "clockHud=false clockX=4 clockY=20 showSeconds=false clock12Hour=false clockColor=FF8800 "
                 + "cpsHud=false cpsX=4 cpsY=32 cpsLabelRight=true cpsNumberColor=FFFFFF cpsSeparatorColor=AAAAAA "
-                + "cpsLabelColor=55FFFF recordPerformance=false").split(" ")) {
+                + "cpsLabelColor=55FFFF recordPerformance=false behindWallParticles=false hideWallNametags=false").split(" ")) {
             String[] pair = entry.split("=");
             DEFAULTS.put(pair[0], pair[1]);
         }

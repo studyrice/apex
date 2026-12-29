@@ -2,6 +2,6 @@
   "required": true,
   "package": "com.apex.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ParticleEngineMixin", "ServerActivityMixin", "EntityCullingMixin"],
+  "client": ["ParticleEngineMixin", "ServerActivityMixin", "EntityCullingMixin", "NametagMixin"],
   "injectors": { "defaultRequire": 1 }
 }

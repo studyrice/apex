@@ -14,6 +14,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ParticleEngineMixin {
     @Inject(method = "add", at = @At("HEAD"), cancellable = true)
     private void apex$limit(Particle particle, CallbackInfo ci) {
+        if (Config.on("behindWallParticles")) {
+            var centre = particle.getBoundingBox().getCenter();
+            if (Minecraft.getInstance().gameRenderer.mainCamera().position().distanceToSqr(centre)
+                    > (double) Config.num("keepNearby") * Config.num("keepNearby")
+                    && !com.apex.Visibility.canSee(centre)) {
+                ci.cancel();
+                return;
+            }
+        }
         if (!Config.on("particleCulling")) return;
         double distance = Minecraft.getInstance().gameRenderer.mainCamera().position()
             .distanceToSqr(particle.getBoundingBox().getCenter());
