@@ -24,7 +24,7 @@ public class EntityCullingMixin {
     @Unique private final Map<Entity, long[]> apex$cache = new WeakHashMap<>();
 
     @Inject(method = "shouldRender", at = @At("RETURN"), cancellable = true, require = 0)
-    private void apex$behindWall(Entity entity, Frustum frustum, double x, double y, double z,
+    private void apex$behindWall(Entity entity, Frustum frustum, double x, double y, double z, float partialTick,
                                  CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValue() || !Config.on("behindWallCulling")) return;
         Minecraft mc = Minecraft.getInstance();
